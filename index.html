@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farhan Tech BD | Electronics Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#222}
+header{text-align:center;padding:22px 12px;background:white}
+.logo{width:260px;max-width:85%;height:auto;object-fit:contain}
+.search{display:flex;max-width:600px;margin:15px auto;gap:5px}
+.search input{flex:1;padding:13px;border:1px solid #ddd;border-radius:7px}
+.search button{padding:12px 18px;background:#d99b25;color:white;border:0;border-radius:7px}
+nav{background:#17232d;color:white;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{background:linear-gradient(120deg,#101e2c,#304c61);color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:32px;margin:10px}
+.hero p{color:#ddd}
+.btn{display:inline-block;background:#d9a12d;color:#111;padding:13px 25px;border-radius:5px;text-decoration:none;font-weight:bold}
+h2{text-align:center;margin:35px 0 20px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:1100px;margin:auto}
+.category,.product{border:1px solid #eee;border-radius:9px;padding:20px 10px;text-align:center;background:#fff}
+.category{background:#f7f8fa;font-weight:bold}
+.product .photo{height:130px;background:#f2f3f5;border-radius:7px;display:grid;place-items:center;font-size:48px}
+.product h3{font-size:16px}
+.product button{background:#17232d;color:white;border:0;padding:11px 15px;border-radius:5px}
+footer{background:#17232d;color:white;text-align:center;padding:30px 12px;margin-top:40px}
+footer a{color:#f2bd52}
+@media(min-width:650px){
+.categories,.products{grid-template-columns:repeat(4,1fr)}
+.hero h1{font-size:45px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="1798651869035.jpg" alt="Farhan Tech BD Logo">
+<div class="search">
+<input id="search" placeholder="প্রোডাক্ট খুঁজুন...">
+<button onclick="findProduct()">Search</button>
+</div>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+<h1>Welcome to Farhan Tech BD</h1>
+<p>Your Trusted Electronics & Gadget Store</p>
+<a href="#products" class="btn">Explore Products</a>
+</section>
+
+<h2 id="categories">Shop By Category</h2>
+<div class="categories">
+<div class="category">📱 Mobile Accessories</div>
+<div class="category">🎧 Audio & Headphones</div>
+<div class="category">⌚ Smart Watches</div>
+<div class="category">💡 Electrical Gadgets</div>
+<div class="category">🔌 Chargers & Cables</div>
+<div class="category">🏠 Home Gadgets</div>
+</div>
+
+<h2 id="products">Our Products</h2>
+<div class="products" id="productList">
+<div class="product">
+<div class="photo">🎧</div>
+<h3>Headphones</h3>
+<p>দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('Headphones')">Order Now</button>
+</div>
+<div class="product">
+<div class="photo">⌚</div>
+<h3>Smart Watch</h3>
+<p>দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('Smart Watch')">Order Now</button>
+</div>
+<div class="product">
+<div class="photo">🔌</div>
+<h3>Charger</h3>
+<p>দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('Charger')">Order Now</button>
+</div>
+<div class="product">
+<div class="photo">💡</div>
+<h3>Smart Gadgets</h3>
+<p>দাম জানতে যোগাযোগ করুন</p>
+<button onclick="order('Smart Gadgets')">Order Now</button>
+</div>
+</div>
+
+<footer id="contact">
+<h2>Farhan Tech BD</h2>
+<p>Electronics & Gadget Store</p>
+<p>Location: Dhaka & Narayanganj</p>
+<p>Email: farhantechbd0@gmail.com</p>
+<a href="mailto:farhantechbd0@gmail.com">Contact Us</a>
+<p>© 2026 Farhan Tech BD. All Rights Reserved.</p>
+</footer>
+
+<script>
+function findProduct(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+function order(name){
+location.href='mailto:farhantechbd0@gmail.com?subject='+encodeURIComponent('Order: '+name);
+}
+</script>
+
+</body>
+</html>
